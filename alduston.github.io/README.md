@@ -32,7 +32,8 @@ assets/img/     Figures and portrait
 
 ## Figures
 
-- `gad_*.png` are taken from the GAD manuscript draft.
+- The GAD exhibition and card refer to the current root-level figures and PDFs from the
+  December 3, 2026 manuscript; the remaining local `gad_*.png` files are retired assets.
 - `tsi_blend.png`, `lfgi_gate.png`, `csem_field.png` are toy illustrations generated for the site
   (captions say so); swap in paper figures whenever you prefer.
 

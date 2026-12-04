@@ -14,7 +14,7 @@ these from the repository explicitly (`git rm`):
 
 - the stale nested copy of the site in `alduston.github.io/` and the root-level `style.css`
   (every page loads `assets/style.css`);
-- retired figures in `assets/img/`, if present: `gad_darcy.png`, `gad_ess.png`,
+- retired figures in `assets/img/`, if present: `gad_1d_progression.png`, `gad_darcy.png`, `gad_ess.png`,
   `gad_navier_stokes.png`, `gad_ns_pca.png`, `gad_acoustic_geometry.png`, `gad_gate_ablation.png`,
   `gad_mode_separation.png`, `gad_2d_benchmarks.png`, `lfgi_gate.png`, `lfgi_funnel_samples.png`,
   `lfgi_gmm24_samples.png`, `lfgi_score_rmse_sweep.png`, `lfgi_gate_error_t04.png`,
@@ -81,15 +81,22 @@ replaced on the research page by the CIFAR-10 figure.
 Each project section is a short pitch: a few plain-language points, one or two figures from the
 paper, and a sentence of headline results. Detailed tables stay in the papers.
 
-- `gad_*.png` come from the GAD manuscript (draft of 5 Nov 2026), Overleaf `Figures/`, rasterized
-  at 1760 px wide (2× the 880 px column):
-  - `gad_1d_progression.png`: Fig. 1, `gad_1d_progression.png` (footer line cropped, background white).
-  - `gad_quake_geometry.png`: Fig. 6, `InverseRefactor/quake_geometry.pdf`.
-  - `gad_accuracy_vs_requests.png`: Fig. 7, `InverseRefactor/inverse_accuracy_vs_requests.pdf`.
-  - `gad_mala_vs_annealed_gad.png`: E2 plot areas from the supplied `Figures/InverseRefactor/quake_geometry.pdf`
-    (GN-smMALA left, annealed GN-GAD right), retaining the manuscript's bins, colors, probability
-    scale, and plotted domain, with axis text and panel letters removed. No density smoothing.
-- `assets/GAD_Manuscript.pdf`: supplied manuscript dated 11 November 2026 (69 pages).
+- The displayed `gad_*.png` figures come from the GAD manuscript dated December 3, 2026
+  (`GAD_LaTeX_Source/Figures/`), rasterized at approximately 1760 px wide for the project page:
+  - `gad_round_schematic.png`: Fig. 1, `gad_round_schematic.pdf` (replaces the round-progression plot).
+  - `gad_quake_geometry.png`: Fig. 7, `InverseRefactor/quake_geometry.pdf` (NUTS, annealed GN-GAD,
+    direct GN-GAD and annealed HMC; seed 43).
+  - `gad_accuracy_vs_requests.png`: Fig. 8, `InverseRefactor/inverse_accuracy_vs_requests.pdf`
+    (common weighted target-work allowances, with GN matrices charged at four units).
+  - `gad_mala_vs_annealed_gad.png`: E2 plot areas from Online Appendix 1, Fig. S5,
+    `InverseRefactor/quake_geometry_gn_sm.pdf` (GN-smMALA left, annealed GN-GAD right), retaining
+    the manuscript's bins, colors, probability scale and plotted domain; axis text and panel letters
+    are omitted without density smoothing. The GN-smMALA panel uses native retained states and
+    the GN-GAD panel uses the 10,000 display draws described in the appendix.
+- `assets/GAD_Manuscript.pdf`: the December 3, 2026 manuscript (49 pages), compiled from the supplied
+  LaTeX source. `assets/supplement.pdf` is Online Appendix 1 (31 pages). `assets/main.pdf` is an
+  identical copy of the manuscript under its original LaTeX build filename, so the cross-document
+  links in the appendix resolve. Keep these three paths together.
 - `lfgi_*.png` come from the LFGI manuscript (draft of 6 Nov 2026), Overleaf `Figs/`:
   - `lfgi_gmm8_samples.png`: Fig. 2, `gmm8_heatmap.png`, re-tiled from one row of seven panels into
     rows of four and three (same panels, order, and axes; figure-wide title dropped).
@@ -129,7 +136,9 @@ paper, and a sentence of headline results. Detailed tables stay in the papers.
 
 ## GAD card image update
 
-The Home and Papers pages now explicitly load `assets/img/gad_mala_vs_annealed_gad.png` to
-avoid reusing the old thumbnail URL. The left panel is GN-smMALA; the right panel is annealed
-GN-GAD. `gad_thumb.png` contains the same updated pair for older references.
+The Home and Papers pages load `assets/img/gad_mala_vs_annealed_gad.png?v=20261203` to
+avoid reusing a cached thumbnail. The left panel is GN-smMALA; the right panel is annealed
+GN-GAD, both from the current supplementary figure. `gad_thumb.png` contains the same updated
+pair for older references. The legacy nested HTML copy also points its GAD links to the current
+root-level figures and PDFs until that copy is removed from the repository.
 The CSEM results now use the two-seed architecture-matched CIFAR-10 comparison described above.

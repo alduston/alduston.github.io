@@ -98,51 +98,59 @@
   </section>
 
   <section class="project" id="gad">
-    <h3>Gated Action Dissipation for Bayesian inverse problems <span class="tag wip">In progress</span></h3>
-    <div class="meta">with Tan Bui-Thanh · manuscript in preparation</div>
+    <h3>Gated Action Dissipation for Bayesian inverse problems <span class="tag wip">Manuscript</span></h3>
+    <div class="meta">with Tan Bui-Thanh · manuscript dated December 3, 2026 · <a href="../assets/GAD_Manuscript.pdf?v=20261203">PDF</a> · <a href="../assets/supplement.pdf">Online appendix</a></div>
     <p>
-      Gated Action Dissipation (GAD) is an iterative, unweighted transport: after each sampling
-      round it rebuilds an approximate reverse-diffusion score from the current sample bank, the
-      target score, and observed-information actions, then pushes the bank through the reverse
-      SDE again. No importance weighting, resampling, or inner Markov chain is used, and the density
-      of the transported law is never needed.
+      Gated Action Dissipation (GAD) is an iterative sampler that uses local target curvature to
+      guide reverse diffusion. Starting from an easily sampled distribution, each round estimates
+      the score of the diffused reference distribution from its samples (Tweedie's estimate). The
+      difference between the reference-weighted target-score signal and the Tweedie estimate is
+      multiplied by a matrix gate formed from the reference-weighted target curvature.
+      Reverse diffusion of fresh Gaussian draws generates the unweighted reference samples for the
+      next round. Target derivatives are evaluated once at each reference sample per round and
+      reused throughout the reverse integration; the output samples require no importance reweighting
+      or resampling.
     </p>
-    <ul>
-      <li><b>A gate-independent descent criterion.</b> If the rebuilt score's error stays a strict fraction of the target/current relative score, each exact-terminal round strictly decreases forward KL to the target.</li>
-      <li><b>Which part of the relative score is observable.</b> A conditional Stein–Poisson representation writes the inaccessible relative score and the computable Tweedie/target-score disagreement as two moments of one conditional flux. Inverting the mean observed-information channel recovers exactly the current-law LFGI correction and isolates a transverse remainder.</li>
-      <li><b>An explicit error certificate.</b> The conversion error is bounded by a reverse transverse Pearson budget weighted by the target-posterior covariance of the gated particle signal.</li>
-      <li><b>Current work:</b> proving that this budget is uniformly subcritical on the range of the rebuilt transport, which would close the population convergence theorem.</li>
-    </ul>
     <figure>
-      <img src="assets/img/gad_darcy.png" alt="Darcy log-permeability: ground truth, posterior means, errors, standard deviations and samples">
-      <figcaption>Darcy log-permeability inversion (32 coefficients, pressure sensors in green):
-        posterior mean, pointwise error, posterior standard deviation and one sample after GAD
-        rounds 1 and 3, compared with a MALA baseline run at a matched budget of expensive
-        PDE/derivative evaluations. Draft result for a single data realization.</figcaption>
+      <img src="../assets/img/gad_round_schematic.png" alt="Three GAD rounds: fresh Gaussian draws at the right undergo reverse diffusion using the Tweedie score estimate and a gated target-score correction; endpoints at the left become the next round's reference samples.">
+      <figcaption>GAD across rounds. Reverse diffusion runs from right to left; dashed links show
+        how the new reference samples inform the next round's score estimate. The gated action
+        (red) dissipates as the reference distribution approaches the target in this illustration.</figcaption>
     </figure>
-    <div class="fig-row">
-      <figure>
-        <img src="assets/img/gad_ns_pca.png" alt="Navier–Stokes posterior samples in principal-component coordinates">
-        <figcaption>Navier–Stokes initial-vorticity inversion: sample banks in the leading principal
-          components, with the true coefficients marked in cyan. Round 3 moves the bank toward the
-          truth; the budget-matched MALA chains have not mixed.</figcaption>
-      </figure>
-      <figure>
-        <img src="assets/img/gad_ess.png" alt="Mean conditional reference ESS across diffusion time">
-        <figcaption>Mean effective sample size of the conditional reference weights across
-          diffusion time, rounds 1 and 3 (Navier–Stokes). Rebuilding increases usable support over
-          much of the diffusion interval.</figcaption>
-      </figure>
-    </div>
-    <details>
-      <summary>Navier–Stokes reconstructions</summary>
-      <figure>
-        <img src="assets/img/gad_navier_stokes.png" alt="Navier–Stokes initial vorticity: ground truth, posterior means, errors and samples">
-        <figcaption>Initial-vorticity reconstruction: ground truth, posterior means, pointwise
-          errors, posterior standard deviations and representative samples for GAD rounds 1 and 3
-          and the budget-matched MALA baseline. Draft result for a single data realization.</figcaption>
-      </figure>
-    </details>
+    <ul>
+      <li><b>Score correction.</b> A conditional Poisson equation yields the q-LFGI gate and a remainder governed by a conditional covariance involving the target curvature. For Gaussian targets, one round recovers the exact diffused target score from any nonempty reference sample set.</li>
+      <li><b>Convergence.</b> For a class of strongly log-concave perturbations of Gaussian targets, with sufficiently small Hessian perturbation and limited gradient variation, the infinite-horizon population iteration contracts forward KL geometrically from any initialization with finite forward KL. The result assumes exact curvature and conditional averages.</li>
+      <li><b>Scope.</b> Well-separated multimodal targets lie outside this convergence guarantee. Experiments show slower correction of mixture weights as Fisher divergence decreases relative to forward KL.</li>
+    </ul>
+
+    <h4>Nonlinear inverse problems</h4>
+    <p>
+      GAD is tested on a 16-dimensional acoustic trajectory inversion problem and a 23-dimensional
+      joint earthquake-location and velocity problem, where sparse observations give rise to curved,
+      non-Gaussian posteriors. We use Gauss–Newton curvature (GN-GAD) and gradually increase the
+      likelihood power in the annealed variant. At the final matched weighted target-work budgets,
+      annealed GN-GAD achieves the lowest mean primary sliced Wasserstein-2 (SW<sub>2</sub>) error
+      over five evaluation seeds: 0.134 versus 0.197 for annealed HMC in acoustics (32.0% lower),
+      and 0.178 versus 0.315 for GN-smMALA in earthquake inversion (43.4% lower).
+      These are distributional accuracy comparisons, not wall-time comparisons; the MCMC methods
+      can better reproduce particular event probabilities or median data-fit residuals.
+    </p>
+    <figure>
+      <img src="../assets/img/gad_quake_geometry.png?v=20261203" alt="Earthquake depth versus horizontal offset for events E2 and E4: NUTS benchmark, annealed GN-GAD, direct GN-GAD and annealed HMC; all three samplers follow the curved posterior support with differing concentrations.">
+      <figcaption>Joint earthquake location: depth against horizontal offset for two of the five
+        events. Both GN-GAD variants and annealed HMC follow the curved NUTS projections, with
+        different concentrations along the arms. GAD uses 512 reference samples per round for seven
+        rounds; sampler panels show 10,000 display draws for seed 43 at the final weighted allowance.
+        The local-GN MALA comparison is in the online appendix.</figcaption>
+    </figure>
+    <figure>
+      <img src="../assets/img/gad_accuracy_vs_requests.png?v=20261203" alt="Normalized sliced Wasserstein-2 error versus weighted target-work allowance for acoustic trajectory inversion over four rounds and earthquake location over seven rounds; annealed GN-GAD has the lowest final mean error in both.">
+      <figcaption>Geometric accuracy under a common weighted target-work allowance (lower is better;
+        five-seed means and one sample standard deviation). The primary work model counts energy
+        and gradient evaluations at unit cost, Gauss–Newton matrices at four units, and full dense
+        Hessians at the parameter dimension. Hollow markers indicate checkpoints before the full
+        likelihood is reached; dotted lines show discrepancy between disjoint groups of NUTS chains.</figcaption>
+    </figure>
   </section>
 
   <!-- =========================================================== -->
