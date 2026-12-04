@@ -12,8 +12,7 @@ minute or two.
 Copying this folder over the old checkout does not delete files that are no longer here. Delete
 these from the repository explicitly (`git rm`):
 
-- the stale nested copy of the site in `alduston.github.io/` and the root-level `style.css`
-  (every page loads `assets/style.css`);
+- the root-level `style.css` (every page loads `assets/style.css`);
 - retired figures in `assets/img/`, if present: `gad_1d_progression.png`, `gad_darcy.png`, `gad_ess.png`,
   `gad_navier_stokes.png`, `gad_ns_pca.png`, `gad_acoustic_geometry.png`, `gad_gate_ablation.png`,
   `gad_mode_separation.png`, `gad_2d_benchmarks.png`, `lfgi_gate.png`, `lfgi_funnel_samples.png`,
@@ -139,6 +138,5 @@ paper, and a sentence of headline results. Detailed tables stay in the papers.
 The Home and Papers pages load `assets/img/gad_mala_vs_annealed_gad.png?v=20261203` to
 avoid reusing a cached thumbnail. The left panel is GN-smMALA; the right panel is annealed
 GN-GAD, both from the current supplementary figure. `gad_thumb.png` contains the same updated
-pair for older references. The legacy nested HTML copy also points its GAD links to the current
-root-level figures and PDFs until that copy is removed from the repository.
+pair for older references.
 The CSEM results now use the two-seed architecture-matched CIFAR-10 comparison described above.
